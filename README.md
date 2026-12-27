@@ -24,7 +24,7 @@ https://github.com/user-attachments/assets/f85aa2fb-842d-4a0d-b394-9bc87edc9077
 | In the short | What to look for |
 | --- | --- |
 | 00:03 | **Plan from chat.** Requests arrive through Feishu. Skydive keeps a separate to-do for each task and records progress. |
-| 00:09 | **Change course without losing track.** One task changes while the other stays queued. Each teammate gets a reply in the original chat. |
+| 00:09 | **Change course without losing track.** One task changes while the other stays queued. Each teammate gets a reply in the original chat. [Pause and scan to take over both tasks](https://octer-ai.github.io/skydive_worker/watch/?t=9) |
 | 00:19 | **Learn from the work.** Skydive writes a reusable check into Self-Evolving Memory so it can apply the lesson next time. |
 
 <sub>Edited highlights from a guided Mac demo with simulated Feishu chats. The task indicators are annotations. Skydive switches between tasks on one desktop. The full recording shows the original sequence at normal speed.</sub>

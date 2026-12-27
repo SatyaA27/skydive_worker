@@ -12,6 +12,10 @@ https://github.com/user-attachments/assets/1747b48d-72d7-4c16-9e68-9cac5db12da8
 
 ### Run a team exercise · 团队练习
 
+**[Take over at 00:55 on your phone](https://octer-ai.github.io/skydive_worker/pocket/#changed.Mia.en)**. Mia just changed the date. Deliver her revised cut, then choose **Pass this shift** so someone else can finish Ben’s quote. The link carries the simulation step, active fictional chat and language. Your teammate gets a separate copy.
+
+**[在手机上接手 00:55 的任务](https://octer-ai.github.io/skydive_worker/pocket/#changed.Mia.zh)**。Mia 刚改了日期。交付新版后点「交给同事」，让另一个人完成 Ben 的比价。链接只带演练步骤、当前模拟会话和语言，对方可以独立练习。
+
 [English interactive video](https://octer-ai.github.io/skydive_worker/decide/) · [中文互动短片](https://octer-ai.github.io/skydive_worker/decide/zh.html)
 
 Play the 30-second clip or take the text route. Three pauses cover a changed request, the right recipient and what to retain. The public version scores answers on the page. To use it offline, extract the media kit above and open `decide-en.html`. For an article, use `interactive-en.txt`.
