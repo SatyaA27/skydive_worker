@@ -55,9 +55,13 @@ For a live end-to-end test, follow the [installation guide](INSTALL.en.md). The 
 2. Work on a branch in your fork. Keep the change focused and use fictional examples. Keep chat logs, credentials, local databases and personal screenshots out of GitHub.
 3. Open a pull request against `octer-ai/skydive_worker` on `main`. Link the issue, describe the difference and list the checks you ran. For a docs edit, a before/after example is enough.
 
+[Browse merged examples](https://octer-ai.github.io/skydive_worker/contributions/) to see how contributors tested a fix or clarified the guides. If your patch is featured, you can copy its card into your GitHub profile README.
+
 ## 首次贡献
 
 [选一个新手任务](https://github.com/octer-ai/skydive_worker/labels/good%20first%20issue) · [用示例会话体验一次改需求](https://octer-ai.github.io/skydive_worker/?start=handoff&lang=zh)
+
+[查看已合并的贡献示例](https://octer-ai.github.io/skydive_worker/contributions/zh.html)，了解其他人如何写测试、改指南。如果页面收录了你的贡献，也可以复制卡片到 GitHub 个人主页 README。
 
 先看任务下面有没有人接手，再用中文或英文留言说明思路，遇到问题也可以直接问。上面的离线测试无需登录飞书、安装工作台或授权桌面操作。它们不会发送消息，也不能验证真实投递。
 
