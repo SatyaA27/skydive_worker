@@ -277,6 +277,31 @@ class TestDesk(unittest.TestCase):
 
     @patch('transport.verify')
     @patch('transport.invoke')
+    def test_renamed_mov_uses_one_name_from_upload_to_history(self, invoke, verify):
+        self.desk.receive(event())
+        req = dict(self.request,kind='file',filename='访谈, final\u202ecut.MOV',data='YQ==')
+        expected = '访谈_ final_cut.MOV'
+
+        def check(args, body=None, cwd=None, timeout=None):
+            if invoke.call_count == 1:
+                self.assertEqual(args[:3],['im','files','create'])
+                self.assertEqual((Path(cwd)/expected).read_bytes(),b'a')
+                self.assertEqual(args[args.index('--file')+1],'file=./'+expected)
+                self.assertEqual(json.loads(args[args.index('--data')+1])['file_name'],expected)
+                return dict(data=dict(file_key='file_uploaded'))
+            self.assertEqual(args[:2],['im','+messages-reply'])
+            self.assertEqual(args[args.index('--msg-type')+1],'file')
+            self.assertEqual(json.loads(body),dict(file_key='file_uploaded'))
+            return dict(data=dict(message_id='om_sent'))
+
+        invoke.side_effect = check
+        self.assertEqual(self.desk.action(req),'om_sent')
+        self.assertEqual(invoke.call_count,2)
+        row = self.desk.target('oc_a','om_sent')
+        self.assertEqual((row['kind'],row['text'],row['parent']),('file',expected,'om_1'))
+
+    @patch('transport.verify')
+    @patch('transport.invoke')
     @patch('transport.log')
     def test_failed_recording_upload_never_submits_message(self, log, invoke, verify):
         self.desk.receive(event())
