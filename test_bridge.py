@@ -389,6 +389,44 @@ class TestDesk(unittest.TestCase):
         self.assertCountEqual([m['kind'] for m in rows], ['image','file','text'])
         self.assertTrue(all(m['parent']=='om_1' for m in rows))
 
+    @patch('sky.synced',return_value=True)
+    @patch('transport.verify')
+    @patch('transport.invoke')
+    @patch('transport.log')
+    def test_partial_attachment_history_survives_reopening(self, log, invoke, verify, synced):
+        self.assertTrue(self.desk.receive(event()))
+        notes = dict(self.request,kind='file',filename='notes.txt',data='YQ==',more=True)
+        video = dict(self.request,kind='file',filename='cut.MOV',data='Yg==',key='d'*32,more=False)
+        invoke.side_effect = [
+            dict(data=dict(message_id='om_notes')),
+            RuntimeError('synthetic upload failure'),
+            dict(data=dict(file_key='file_video')),
+            dict(data=dict(message_id='om_video')),
+        ]
+
+        self.assertEqual(self.desk.action(notes),'om_notes')
+        with self.assertRaisesRegex(Feedback,'附件上传失败，尚未发送'):
+            self.desk.action(video)
+        self.assertEqual(invoke.call_count,2)
+        self.assertEqual(invoke.call_args.args[0][:3],['im','files','create'])
+        self.assertFalse(self.desk.target('oc_a','om_1')['handled'])
+
+        reopened = Desk(self.cfg,self.db)
+        with patch.object(reopened,'sync_recalls',return_value=set()):
+            self.assertFalse(reopened.target('oc_a','om_1')['handled'])
+            rows = [m for m in reopened.snapshot('oc_a',50)['messages'] if m['own']]
+            self.assertEqual([(m['mid'],m['kind'],m['text'],m['parent']) for m in rows],
+                             [('om_notes','file','notes.txt','om_1')])
+
+            self.assertEqual(reopened.action(video),'om_video')
+            self.assertEqual(invoke.call_count,4)
+            self.assertEqual(invoke.call_args.args[0][:2],['im','+messages-reply'])
+            self.assertTrue(reopened.target('oc_a','om_1')['handled'])
+            rows = [m for m in reopened.snapshot('oc_a',50)['messages'] if m['own']]
+            self.assertCountEqual([(m['mid'],m['kind'],m['text'],m['parent']) for m in rows],
+                                  [('om_notes','file','notes.txt','om_1'),
+                                   ('om_video','file','cut.MOV','om_1')])
+
     @patch('transport.invoke',return_value={'data':{'message_id':'om_ok'}})
     def test_literal_text(self, invoke):
         fs.reply('om_1','k'*32,text='@/private/file')
