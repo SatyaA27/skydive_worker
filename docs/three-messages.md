@@ -2,6 +2,8 @@
 
 [简体中文](#三条消息挑战) · [Play one shift without setup](shift.md) · [Check routing offline](routing.md) · [Watch the Mac demo](../README.md) · [Set up skydive_worker](../INSTALL.en.md)
 
+**[Run it from your calendar](https://octer-ai.github.io/skydive_worker/clock/?lang=en)** · For a paced rehearsal, choose a start time and import four cues into a private test calendar. You send each message yourself. If B finishes before the change, repeat with messages 2 and 3 back to back to test interruption.
+
 **[Print the two role cards and score sheet](https://octer-ai.github.io/skydive_worker/three-messages.pdf#page=1)** · Use page 1. Give one card to each volunteer and keep the answers separate. Each QR code contains just one fictional message. Read it before sending it yourself in an isolated test chat.
 
 **Testing solo?** [Download the offline desk exercise (8 KB ZIP)](https://raw.githubusercontent.com/octer-ai/skydive_worker/demo/try-worker.zip) · [Inspect the HTML](https://github.com/octer-ai/skydive_worker/blob/demo/try-worker.html). Unzip and open `try-worker.html` in a desktop browser. Switch between two fictional chats and try delivering in either order. This scripted exercise needs no account and does not score your agent.
@@ -60,6 +62,8 @@ Check the draft before submitting. It becomes public when you submit. One run ca
 ## 三条消息挑战
 
 [30 秒 Mac 演示](../README.zh-CN.md) · [免安装体验一次值班](shift.zh-CN.md) · [离线验证](routing.md#离线验证会话处理) · [安装 skydive_worker](../INSTALL.md)
+
+**[把六分钟演练放进日历](https://octer-ai.github.io/skydive_worker/clock/?lang=zh)** · 选一个开始时间，把四个提示导入私人测试日历。消息由你们手动发送。要是 B 在改人数前就做完了，再试一次，这次把第 2、3 条消息紧接着发出去，测试临时打断。
 
 **[打印两张角色卡和一张评分卡](https://octer-ai.github.io/skydive_worker/three-messages.pdf#page=2)** · 中文在第 2 页。两位志愿者各拿一张，主持人留下答案。二维码只包含一条虚构消息，扫码核对后手动发到独立测试私聊。
 
