@@ -53,6 +53,15 @@ class TestLanguage(unittest.TestCase):
         self.assertEqual(label, 'Self-Evolving Memory')
         self.assertIn(label, (ROOT / 'WORK_RULES.en.md').read_text())
 
+    def test_action_labels_match_english_instructions(self):
+        catalog = json.loads((ROOT / 'desk.en.json').read_text())
+        rules = (ROOT / 'WORK_RULES.en.md').read_text()
+        for action in ('查看历史', '添加待办', '保存记忆'):
+            with self.subTest(action=action):
+                label = catalog[action]
+                self.assertTrue(label)
+                self.assertIn(label, rules)
+
     def test_both_rule_templates_fit(self):
         for name in ('WORK_RULES.md', 'WORK_RULES.en.md'):
             rules = (ROOT / name).read_text().strip()
