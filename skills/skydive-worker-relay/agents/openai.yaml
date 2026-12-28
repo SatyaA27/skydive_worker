@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skydive Worker Relay"
+  short_description: "Try a fictional three-chat handoff and return JSON"
+  default_prompt: "Use $skydive-worker-relay to take the three-chat exercise."

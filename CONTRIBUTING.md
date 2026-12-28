@@ -8,6 +8,8 @@ You can check how a monthly reminder moves through February or spot a confusing 
 
 [Reproduce a routing bug without real chats](docs/routing.md). Copy the replay link and describe the step where the pending count differed from what you expected. Keep private messages and logs out of public reports.
 
+**Compare two assistants on a fictional shift.** Take the [three-chat test](https://octer-ai.github.io/skydive_worker/relay/) in fresh chats, or inspect its [text-only instructions](skills/skydive-worker-relay/SKILL.md). Grade one or two answers locally. The six checks cover the written decisions. To see how the actual workspace handles a recall, run `python3 -X utf8 -B -m unittest -v test_recalls` on macOS or Linux after cloning. See [the two-attachment case](https://github.com/octer-ai/skydive_worker/issues/15) for a test idea.
+
 ## Check a change from GitHub
 
 [See a passing run on Windows and Ubuntu](https://github.com/octer-ai/skydive_worker/actions/runs/51639890018) · [Review the workflow](.github/workflows/try-worker.yml)
@@ -66,6 +68,8 @@ For a live end-to-end test, follow the [installation guide](INSTALL.en.md). The 
 先看任务下面有没有人接手，再用中文或英文留言说明思路，遇到问题也可以直接问。上面的离线测试无需登录飞书、安装工作台或授权桌面操作。它们不会发送消息，也不能验证真实投递。
 
 [用虚构消息复现会话问题](docs/routing.md#离线验证会话处理)。可以复制复现链接，在反馈中写清哪一步的待回复数量和预期不同。请勿公开真实对话或日志。
+
+**同一份任务，两个助手怎么处理？** 把[三会话试题](https://octer-ai.github.io/skydive_worker/relay/zh.html)发到新对话里，或查看[纯文本技能](skills/skydive-worker-relay/SKILL.md)。网页在本地核对一到两份回答中的六个判断。要看实际工作台如何处理撤回，克隆后在 macOS 或 Linux 上运行 `python3 -X utf8 -B -m unittest -v test_recalls`。还可以看看[两份附件之间发生撤回](https://github.com/octer-ai/skydive_worker/issues/15)的测试思路。
 
 **直接在 GitHub 上验证改动**　[查看 Windows 与 Ubuntu 的通过记录](https://github.com/octer-ai/skydive_worker/actions/runs/51639890018) · [工作流源码](.github/workflows/try-worker.yml)
 
