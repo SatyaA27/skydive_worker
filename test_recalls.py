@@ -64,6 +64,30 @@ class RecallTests(unittest.TestCase):
         self.reply.assert_not_called()
         self.assert_closed()
 
+    @patch('sky.synced', return_value=True)
+    def test_recall_between_attachments_keeps_first_receipt(self, synced):
+        self.desk.receive(event())
+        self.desk.receive(event(chat_id='oc_b', message_id='om_2'))
+        self.invoke.side_effect = [dict(data=dict(items=[])), self.invoke.return_value]
+        self.reply.return_value = 'om_notes'
+        notes = dict(self.request, kind='file', filename='notes.txt', data='YQ==', more=True)
+        video = dict(notes, filename='cut.MOV', data='Yg==', key='d'*32, more=False)
+
+        self.desk.action(notes)
+        self.assertFalse(self.desk.target('oc_a', 'om_1')['handled'])
+        with self.assertRaisesRegex(Feedback, '无需回复'):
+            self.desk.action(video)
+
+        self.reply.assert_called_once()
+        self.assertEqual(self.reply.call_args.kwargs['filename'], 'notes.txt')
+        original = self.desk.target('oc_a', 'om_1')
+        self.assertEqual(original['kind'], 'recalled')
+        self.assertTrue(original['handled'])
+        receipts = [row for row in self.desk.snapshot('oc_a', 50)['messages'] if row['own']]
+        self.assertEqual([(r['mid'], r['text'], r['parent']) for r in receipts],
+                         [('om_notes', 'notes.txt', 'om_1')])
+        self.assertFalse(self.desk.target('oc_b', 'om_2')['handled'])
+
     def test_recalled_direct_request_never_falls_back_to_unlinked_send(self):
         self.desk.receive(event())
         with self.assertRaisesRegex(Feedback,'无需回复'):
