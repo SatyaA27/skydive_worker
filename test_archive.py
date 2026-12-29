@@ -79,6 +79,24 @@ class JournalTests(unittest.TestCase):
         with self.assertRaises(Feedback):
             self.archive(batch)
 
+    def test_editing_a_completed_task_invalidates_the_archive_draft(self):
+        self.save('a',0,True,'2026-12-17T10:00')
+        self.save('b',0,True,'2026-12-17T10:01')
+        before=self.versions()
+        self.save('a',before['a'*32],True,'2026-12-17T10:05')
+        after=self.versions()
+        self.assertEqual(set(after),set(before))
+        self.assertEqual(after['a'*32],before['a'*32]+1)
+        self.assertEqual(after['b'*32],before['b'*32])
+        with self.assertRaises(Feedback):
+            self.archive(before,'Weekly summary')
+        self.assertFalse(self.desk.archives())
+        self.assertEqual(self.versions(),after)
+        key=self.archive(after,'Weekly summary')
+        self.assertEqual([r['id'] for r in self.desk.archives()],[key])
+        self.assertEqual(len(self.desk.archives(key)['items']),2)
+        self.assertFalse(self.desk.journal_list(True))
+
     def test_prior_database_upgrade(self):
         path=self.path.with_name('legacy.sqlite')
         db=sqlite3.connect(path)
