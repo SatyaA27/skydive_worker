@@ -1,4 +1,5 @@
 """Recalled Feishu messages never turn into new requests or reply targets."""
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -45,6 +46,26 @@ class RecallTests(unittest.TestCase):
         self.assert_closed()
         self.assertEqual(self.desk.target('oc_b','om_2')['handled'],0)
         self.assertFalse(self.desk.sync_recalls())
+
+    def test_recall_in_second_batch_clears_only_the_last_request(self):
+        mids = [f'om_{i}' for i in range(1,52)]
+        for i,mid in enumerate(mids):
+            self.desk.receive(event(message_id=mid,create_time=str(1700000000000+i)))
+        deleted = dict(self.gone,message_id=mids[-1])
+        self.invoke.side_effect = [dict(data=dict(items=[])),dict(data=dict(items=[deleted]))]
+
+        removed = self.desk.sync_recalls()
+
+        batches = []
+        for call in self.invoke.call_args_list:
+            args = call.args[0]
+            batches.append(json.loads(args[args.index('--params')+1])['message_ids'])
+        self.assertEqual(batches,[mids[:50],mids[50:]])
+        self.assertEqual(removed,{('oc_a',mids[-1])})
+        self.assertEqual(self.desk.target('oc_a',mids[-1])['kind'],'recalled')
+        room, = self.desk.snapshot('oc_a',51)['rooms']
+        self.assertEqual(room['unread'],50)
+        self.reply.assert_not_called()
 
     def test_withdrawn_before_notify_or_reply(self):
         self.desk.receive(event(message_type='image',content='[image: img_1]'))
