@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Quick trial feedback · 试用反馈投票
+    url: https://github.com/octer-ai/skydive_worker/discussions/21
+    about: Pick the step you reached without filing an issue · 选出你完成的步骤，无需写报告
   - name: Request a chat integration · 推荐下一个消息渠道
     url: https://github.com/octer-ai/skydive_worker/issues/1
     about: Share one workflow in the existing discussion · 在已有讨论中说说你的工作场景

@@ -29,7 +29,7 @@ https://github.com/user-attachments/assets/f85aa2fb-842d-4a0d-b394-9bc87edc9077
 
 <sub>Edited highlights from a guided Mac demo with simulated Feishu chats. The task indicators are annotations. Skydive switches between tasks on one desktop. The full recording shows the original sequence at normal speed.</sub>
 
-**[Take Peter’s shift](docs/shift.md)** · Pick what to send and what to remember in three decisions, right here on GitHub. No setup.
+**[Compare decisions with a teammate](https://octer-ai.github.io/skydive_worker/pairs/)** · A message arrives twice. Is it a retry or a new request? Decide independently, then compare where you disagreed or both got it wrong. No sign-in. [Solo shift on GitHub](docs/shift.md)
 
 **[Try the three-message test](docs/three-messages.md)** · Two chats start with 12 guests. One changes to 15. Does your agent change both? Copy the prompts and score it out of four.
 
